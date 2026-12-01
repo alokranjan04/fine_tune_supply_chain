@@ -1,10 +1,10 @@
 # Data and Output Contract
 
-**Status:** Phase 1 contract and Phase 2 labeling rules approved. Canonical machine-readable files: [intent catalog](../../configs/intents.yaml) and [strict output schema](../../configs/output.schema.json).
+**Status:** Phase 1 contract and Phase 2 labeling rules approved; the initial dataset has not passed human review and is not training-ready. Canonical machine-readable files: [intent catalog](../../configs/intents.yaml) and [strict output schema](../../configs/output.schema.json).
 
 ## 1. Intent catalog
 
-The brief requires 19 business intents plus `other`, but names only eight business-intent examples. The full catalog is approved for Phase 1. The operational overlap and priority rules are recorded in the [labeling guide](labeling-guide.md); generated examples still require human review.
+The brief requires 19 business intents plus `other`, but names only eight business-intent examples. The full catalog is approved for Phase 1. The operational overlap, priority, and escalation rules are recorded in the [labeling guide](labeling-guide.md). The initial generated examples have model-based audit flags but no human quality review; they must be adjudicated and corrected before training.
 
 | Intent | Proposed meaning |
 |---|---|

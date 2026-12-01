@@ -51,4 +51,7 @@ annotation_policy:
   multi_issue: choose_the_main_requested_action
   unresolved_overlap: set_needs_human_true
   priority_basis: business_impact_not_urgent_wording
-  priority_level_definitions: review_with_golden_examples
+  unclear_business_impact: needs_human_true_and_priority_med
+  conflicting_key_identifiers: needs_human_true_and_null_conflicting_entity
+  address_change_precedence: delivery_and_billing_addresses
+  priority_level_definitions: approved_in_labeling_guide

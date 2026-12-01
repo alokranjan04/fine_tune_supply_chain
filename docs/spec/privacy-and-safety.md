@@ -18,7 +18,7 @@ Use constrained JSON decoding where supported, then validate with a strict serve
 
 ## 3. Human escalation
 
-Return `needs_human=true` for materially ambiguous tickets, conflicting key identifiers, unsupported requests, safety concerns, or configured low-confidence outcomes. A frontier-model fallback is another automated opinion, not a human review; it must not clear the escalation signal without an approved policy and evidence.
+Return `needs_human=true` for materially ambiguous tickets, conflicting key identifiers, unsupported requests, safety concerns, business impact that cannot be determined, or configured low-confidence outcomes. For dataset labels with unknown impact, use `med` as the temporary fallback until a reviewer establishes impact; this does not assert that production triage should use the same fallback without an operational approval. A frontier-model fallback is another automated opinion, not a human review; it must not clear the escalation signal without an approved policy and evidence.
 
 Define priority and escalation policy with support-domain owners. Never let urgency words inside a ticket directly override the agreed priority rubric.
 
