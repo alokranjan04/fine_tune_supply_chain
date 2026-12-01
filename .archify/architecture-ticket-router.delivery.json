@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "52f26d6e-5e5b-40b0-99c3-fef48950cd1d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Alok Ranjan\\Documents\\fine_tuning_project\\.archify\\architecture-ticket-router-20261130-2200\\candidate.json",
+  "output": "C:\\Users\\Alok Ranjan\\Documents\\fine_tuning_project\\.archify\\architecture-ticket-router.html",
+  "specification": {
+    "sha256": "10a398083494df2cd4577632a0ac83712664d0a58eebb297b92649a31bf20abd",
+    "bytes": 5131
+  },
+  "artifact": {
+    "sha256": "9538a14bbf3e6c93b1293546fed2191ba858feb1771f5365dd017a4efc092709",
+    "bytes": 828518
+  }
+}

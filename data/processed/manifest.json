@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "source_file_sha256": "d6d0cd707eefb8c098f5d38c5fcd91ffe5e3f747e38cc56cf9785c509363f7e3",
+  "counts": {
+    "raw": 3000,
+    "pii_detections_scrubbed": 2062,
+    "entity_fields_nullified": 1470,
+    "duplicates_removed": 2,
+    "unique": 2998,
+    "train": 2398,
+    "validation": 299,
+    "test": 301
+  },
+  "scenario_group_counts": {
+    "ambiguous": 300,
+    "other": 298,
+    "standard": 2400
+  },
+  "intent_counts": {
+    "address_change": 126,
+    "damaged_goods": 126,
+    "delivery_delay": 177,
+    "document_request": 126,
+    "goods_receipt": 126,
+    "invoice_mismatch": 177,
+    "master_data_change": 126,
+    "order_cancellation": 126,
+    "order_status": 127,
+    "other": 298,
+    "payment_status": 126,
+    "price_query": 177,
+    "product_availability": 176,
+    "purchase_order_change": 126,
+    "quotation_request": 126,
+    "return_request": 127,
+    "sap_error": 126,
+    "shipment_tracking": 176,
+    "stock_shortage": 177,
+    "supplier_issue": 126
+  },
+  "split_sha256": {
+    "train": "58d8d0c30e405bb7fed283c060a2a27c464343d063277ffefb0878c7209d4e09",
+    "validation": "7fd87ae3d6a2cbc2be4564be7bd175e4653bcc299bdb6e0ed033290d811fd47e",
+    "test": "e2b9aa540dff1818b0463f386c823fb711736bd49b56c3e850a2adfc3713b642"
+  },
+  "deduplication": {
+    "method": "datasketch MinHashLSH with MinHash Jaccard verification",
+    "similarity_threshold_exclusive": 0.92,
+    "num_perm": 128
+  },
+  "pii_scrubber": "Microsoft Presidio Analyzer + Anonymizer",
+  "golden_set": {
+    "separate": true,
+    "included_in_splits": false,
+    "status": "not-created; requires hand-writing or human review"
+  }
+}

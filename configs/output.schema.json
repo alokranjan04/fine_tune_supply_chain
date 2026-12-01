@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supply-chain ticket classification result",
+  "description": "Successful response shape. Intent values must stay synchronized with configs/intents.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "intent",
+    "order_no",
+    "plant",
+    "sku",
+    "priority",
+    "needs_human"
+  ],
+  "properties": {
+    "intent": {
+      "type": "string",
+      "enum": [
+        "order_status",
+        "delivery_delay",
+        "stock_shortage",
+        "invoice_mismatch",
+        "price_query",
+        "return_request",
+        "sap_error",
+        "master_data_change",
+        "purchase_order_change",
+        "shipment_tracking",
+        "address_change",
+        "order_cancellation",
+        "goods_receipt",
+        "payment_status",
+        "product_availability",
+        "quotation_request",
+        "supplier_issue",
+        "damaged_goods",
+        "document_request",
+        "other"
+      ]
+    },
+    "order_no": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Ticket-stated order identifier; null when absent or uncertain."
+    },
+    "plant": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Ticket-stated plant or site identifier; null when absent or uncertain."
+    },
+    "sku": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "description": "Ticket-stated SKU or product identifier; null when absent or uncertain."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "med", "high"],
+      "description": "Business impact level; urgent wording alone does not determine priority."
+    },
+    "needs_human": {
+      "type": "boolean",
+      "description": "True when ambiguity, unsupported scope, or the approved policy requires human review."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+schema_version: 1
+catalog_version: 1
+status: approved
+language: en
+business_intent_count: 19
+total_intent_count: 20
+intents:
+  - id: order_status
+    description: General order processing or status question, not specifically about transport tracking.
+  - id: delivery_delay
+    description: Shipment or delivery is late, missed, or at risk of being late.
+  - id: stock_shortage
+    description: Requested product is unavailable or the available quantity is insufficient.
+  - id: invoice_mismatch
+    description: Invoice amount, line, tax, or reference conflicts with the expected order or receipt.
+  - id: price_query
+    description: Question about an existing price, charge, or price condition.
+  - id: return_request
+    description: Request to return goods or start a return process.
+  - id: sap_error
+    description: SAP or ERP error message, or a failed ERP operation.
+  - id: master_data_change
+    description: Request to create or change a customer, supplier, product, or other master record.
+  - id: purchase_order_change
+    description: Request to change purchase-order details, distinct from cancellation.
+  - id: shipment_tracking
+    description: Request for carrier, tracking number, or current transport location.
+  - id: address_change
+    description: Request to change a delivery or billing address.
+  - id: order_cancellation
+    description: Request to cancel an order or order line.
+  - id: goods_receipt
+    description: Question or issue about recording or confirming receipt of goods.
+  - id: payment_status
+    description: Question about payment, remittance, or settlement status.
+  - id: product_availability
+    description: Availability or replenishment question without a specific confirmed shortage.
+  - id: quotation_request
+    description: Request for a quote or a new price proposal.
+  - id: supplier_issue
+    description: Supplier-side issue that does not fit a more specific approved intent.
+  - id: damaged_goods
+    description: Goods arrived damaged or unusable.
+  - id: document_request
+    description: Request for a business document, such as a delivery note or invoice copy.
+  - id: other
+    description: In-scope ticket that does not fit any of the 19 approved business intents.
+
+annotation_policy:
+  labeling: single_primary_intent
+  multi_issue: choose_the_main_requested_action
+  unresolved_overlap: set_needs_human_true
+  priority_basis: business_impact_not_urgent_wording
+  priority_level_definitions: review_with_golden_examples

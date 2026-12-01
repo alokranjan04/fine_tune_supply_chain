@@ -1,0 +1,41 @@
+schema_version: 1
+status: approved
+dataset_policy:
+  golden_examples_min: 150
+  golden_examples_max: 200
+  golden_set_used_for_training: false
+  golden_set_used_for_prompt_tuning: false
+comparisons:
+  - base_model_zero_shot
+  - base_model_five_shot
+  - prompted_frontier_model
+  - fine_tuned_candidate
+targets:
+  intent_macro_f1: 0.90
+  mean_entity_exact_match: 0.90
+  json_validity_after_at_most_one_retry: 0.995
+  primary_path_p95_latency_ms: 2000
+  serving_cost_per_1000:
+    comparison: lower_than
+    reference: prompted_frontier_baseline
+    same_workload: true
+    one_time_training_cost_included: false
+measurement:
+  entity_exact_match_fields:
+    - order_no
+    - plant
+    - sku
+  mean_entity_exact_match: arithmetic_mean_of_per_field_exact_match
+  json_validity:
+    report_before_retry: true
+    report_after_retry: true
+    retry_limit: 1
+  latency:
+    report_p50: true
+    report_p95: true
+    primary_path_excludes_frontier_fallback: true
+    report_cold_start_separately: true
+    workload_profile: must_be_recorded_before_final_evaluation
+  cost:
+    report_training_cost_separately: true
+    pricing_date_required: true

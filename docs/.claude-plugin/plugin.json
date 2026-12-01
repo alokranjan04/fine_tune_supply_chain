@@ -1,0 +1,1 @@
+{"name": "finetune-ticket-router", "description": "Guide building, evaluating and serving a LoRA/QLoRA fine-tune of a small open LLM for supply chain ticket routing and JSON field extraction, benchmarked against frontier models."}

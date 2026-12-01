@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Supply-Chain Ticket Router",
+    "output": ".archify/architecture-ticket-router-20261130-2200/architecture-ticket-router.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    {
+      "id": "ticket_client",
+      "type": "external",
+      "label": "Ticket Client",
+      "sublabel": "trusted caller",
+      "pos": [40, 300],
+      "size": [140, 64]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI",
+      "sublabel": "versioned API",
+      "pos": [260, 300],
+      "size": [140, 64]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Routing Orchestrator",
+      "sublabel": "policy + escalation",
+      "pos": [540, 300],
+      "size": [165, 68]
+    },
+    {
+      "id": "model_runtime",
+      "type": "backend",
+      "label": "Model Runtime",
+      "sublabel": "base model + LoRA",
+      "pos": [870, 300],
+      "size": [155, 68]
+    },
+    {
+      "id": "output_validator",
+      "type": "security",
+      "label": "Output Validator",
+      "sublabel": "strict JSON schema",
+      "pos": [1190, 300],
+      "size": [165, 68]
+    },
+    {
+      "id": "result_consumer",
+      "type": "external",
+      "label": "Result Consumer",
+      "sublabel": "ticketing workflow",
+      "pos": [1510, 300],
+      "size": [155, 64]
+    },
+    {
+      "id": "fallback_model",
+      "type": "cloud",
+      "label": "Frontier Model API",
+      "sublabel": "optional; approval required",
+      "pos": [885, 445],
+      "size": [180, 68]
+    },
+    {
+      "id": "synthetic_generator",
+      "type": "backend",
+      "label": "Synthetic Data",
+      "sublabel": "fabricated tickets",
+      "pos": [155, 585],
+      "size": [155, 68]
+    },
+    {
+      "id": "data_preparation",
+      "type": "security",
+      "label": "Data Preparation",
+      "sublabel": "dedupe + PII scan + split",
+      "pos": [405, 585],
+      "size": [185, 68]
+    },
+    {
+      "id": "training_evaluation",
+      "type": "backend",
+      "label": "Train + Evaluate",
+      "sublabel": "QLoRA + golden set",
+      "pos": [685, 585],
+      "size": [175, 68]
+    },
+    {
+      "id": "model_artifacts",
+      "type": "database",
+      "label": "Model Artifacts",
+      "sublabel": "adapter + manifest",
+      "pos": [935, 585],
+      "size": [165, 68]
+    }
+  ],
+  "connections": [
+    {
+      "id": "submit_ticket",
+      "from": "ticket_client",
+      "to": "api",
+      "label": "ticket text",
+      "variant": "emphasis"
+    },
+    {
+      "id": "request_policy",
+      "from": "api",
+      "to": "router",
+      "label": "validate + classify"
+    },
+    {
+      "id": "primary_inference",
+      "from": "router",
+      "to": "model_runtime",
+      "label": "ticket + fixed instructions",
+      "variant": "emphasis"
+    },
+    {
+      "id": "model_result",
+      "from": "model_runtime",
+      "to": "output_validator",
+      "label": "candidate JSON"
+    },
+    {
+      "id": "validated_result",
+      "from": "output_validator",
+      "to": "result_consumer",
+      "label": "validated result"
+    },
+    {
+      "id": "optional_fallback",
+      "from": "router",
+      "to": "fallback_model",
+      "label": "optional low-confidence path",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "fallback_validation",
+      "from": "fallback_model",
+      "to": "output_validator",
+      "label": "same schema validation",
+      "variant": "dashed"
+    },
+    {
+      "id": "generate_examples",
+      "from": "synthetic_generator",
+      "to": "data_preparation",
+      "label": "fabricated examples"
+    },
+    {
+      "id": "prepare_data",
+      "from": "data_preparation",
+      "to": "training_evaluation",
+      "label": "approved splits"
+    },
+    {
+      "id": "save_artifact",
+      "from": "training_evaluation",
+      "to": "model_artifacts",
+      "label": "evaluated adapter"
+    },
+    {
+      "id": "load_approved_model",
+      "from": "model_artifacts",
+      "to": "model_runtime",
+      "label": "promoted artifact",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Online path",
+      "items": [
+        "Ticket text is untrusted input.",
+        "Only schema-validated output is returned as a successful result."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Offline path",
+      "items": [
+        "Training uses synthetic data and an isolated hand-reviewed golden set.",
+        "Artifacts are promoted only after evaluation and safety checks."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Open design",
+      "items": [
+        "Logical design only; hosting, provider, thresholds, and escalation workflow are not selected.",
+        "Frontier fallback is optional and requires privacy, cost, timeout, and policy approval."
+      ]
+    }
+  ]
+}

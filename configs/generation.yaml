@@ -1,0 +1,28 @@
+schema_version: 1
+status: approved
+generator:
+  provider: ollama
+  model: qwen3.5:9b
+  endpoint: http://127.0.0.1:11434
+  chat_api: /api/chat
+  thinking: false
+  temperature: 0.3
+dataset:
+  target_count: 3000
+  other_fraction: 0.1
+  ambiguous_fraction: 0.1
+  quota_groups_disjoint: true
+  train_fraction: 0.8
+  validation_fraction: 0.1
+  test_fraction: 0.1
+deduplication:
+  method: minhash
+  similarity_threshold: 0.92
+pii_scrubbing:
+  method: presidio
+  required_before_split: true
+golden_set:
+  minimum: 150
+  maximum: 200
+  generated_by_model: false
+  used_for_training: false
