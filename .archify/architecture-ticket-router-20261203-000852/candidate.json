@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Supply-Chain Ticket Router and Data-Quality Gate",
+    "output": ".archify/architecture-ticket-router-20261203-000852/architecture-ticket-router.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/alokranjan04/fine_tune_supply_chain.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "c4a98781ca3c370f102c4a2ddc42afbfa8092a65"
+    }
+  },
+  "components": [
+    {
+      "id": "ticket_client",
+      "type": "external",
+      "label": "Ticket Client",
+      "sublabel": "ticketing-system integrator",
+      "tag": "PROPOSED",
+      "pos": [55, 193],
+      "size": [155, 70],
+      "sources": [
+        {
+          "path": "docs/spec/product-requirements.md",
+          "line": 14,
+          "end_line": 18
+        }
+      ]
+    },
+    {
+      "id": "classification_api",
+      "type": "backend",
+      "label": "Classification API",
+      "sublabel": "proposed POST /v1 endpoint",
+      "tag": "PROPOSED",
+      "pos": [285, 191],
+      "size": [180, 74],
+      "sources": [
+        {
+          "path": "docs/spec/api-contract.md",
+          "line": 7,
+          "end_line": 21
+        }
+      ]
+    },
+    {
+      "id": "routing_orchestrator",
+      "type": "backend",
+      "label": "Routing Orchestrator",
+      "sublabel": "classification + escalation",
+      "tag": "PROPOSED",
+      "pos": [550, 190],
+      "size": [190, 76],
+      "sources": [
+        {
+          "path": "docs/spec/product-requirements.md",
+          "line": 15,
+          "end_line": 18
+        },
+        {
+          "path": "docs/spec/api-contract.md",
+          "line": 48,
+          "end_line": 52
+        }
+      ]
+    },
+    {
+      "id": "approved_model_runtime",
+      "type": "backend",
+      "label": "Approved Model Runtime",
+      "sublabel": "baseline or fine-tuned candidate",
+      "tag": "PROPOSED",
+      "pos": [865, 190],
+      "size": [195, 76],
+      "sources": [
+        {
+          "path": "docs/spec/product-requirements.md",
+          "line": 8,
+          "end_line": 18
+        },
+        {
+          "path": "docs/spec/ml-lifecycle.md",
+          "line": 27,
+          "end_line": 42
+        }
+      ]
+    },
+    {
+      "id": "output_validator",
+      "type": "security",
+      "label": "Output Validator",
+      "sublabel": "exact JSON contract",
+      "tag": "PROPOSED",
+      "pos": [1175, 190],
+      "size": [185, 76],
+      "sources": [
+        {
+          "path": "docs/spec/api-contract.md",
+          "line": 21,
+          "end_line": 21
+        },
+        {
+          "path": "docs/spec/product-requirements.md",
+          "line": 25,
+          "end_line": 32
+        }
+      ]
+    },
+    {
+      "id": "ticketing_workflow",
+      "type": "external",
+      "label": "Ticketing Workflow",
+      "sublabel": "receives route + review signal",
+      "tag": "PROPOSED",
+      "pos": [1465, 192],
+      "size": [190, 72],
+      "sources": [
+        {
+          "path": "docs/spec/product-requirements.md",
+          "line": 14,
+          "end_line": 18
+        },
+        {
+          "path": "docs/spec/api-contract.md",
+          "line": 50,
+          "end_line": 52
+        }
+      ]
+    },
+    {
+      "id": "frontier_fallback",
+      "type": "external",
+      "label": "Frontier Model Fallback",
+      "sublabel": "optional; not selected",
+      "tag": "APPROVAL REQUIRED",
+      "pos": [1210, 365],
+      "size": [220, 78],
+      "sources": [
+        {
+          "path": "docs/spec/api-contract.md",
+          "line": 50,
+          "end_line": 52
+        }
+      ]
+    },
+    {
+      "id": "synthetic_generator",
+      "type": "backend",
+      "label": "Synthetic Generator",
+      "sublabel": "local Ollama; 3,000 target",
+      "tag": "IMPLEMENTED",
+      "pos": [65, 665],
+      "size": [205, 78],
+      "sources": [
+        {
+          "path": "configs/generation.yaml",
+          "line": 2,
+          "end_line": 10
+        },
+        {
+          "path": "src/gen_data.py",
+          "line": 463,
+          "end_line": 506
+        }
+      ]
+    },
+    {
+      "id": "data_preparation",
+      "type": "security",
+      "label": "Data Preparation",
+      "sublabel": "scrub + dedupe + split",
+      "tag": "IMPLEMENTED",
+      "pos": [340, 665],
+      "size": [205, 78],
+      "sources": [
+        {
+          "path": "src/prepare.py",
+          "line": 347,
+          "end_line": 425
+        },
+        {
+          "path": "configs/generation.yaml",
+          "line": 23,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "model_audits",
+      "type": "backend",
+      "label": "Model-Based Audits",
+      "sublabel": "Claude sample + Gemma full file",
+      "tag": "OPINIONS ONLY",
+      "pos": [615, 660],
+      "size": [220, 88],
+      "sources": [
+        {
+          "path": "docs/MILESTONES.md",
+          "line": 20,
+          "end_line": 20
+        },
+        {
+          "path": "docs/MILESTONES.md",
+          "line": 33,
+          "end_line": 47
+        }
+      ]
+    },
+    {
+      "id": "human_adjudication",
+      "type": "external",
+      "label": "Human Adjudication",
+      "sublabel": "about 50 disagreements; priority focus",
+      "tag": "PENDING",
+      "pos": [900, 660],
+      "size": [230, 88],
+      "sources": [
+        {
+          "path": "docs/MILESTONES.md",
+          "line": 47,
+          "end_line": 47
+        },
+        {
+          "path": "docs/MILESTONES.md",
+          "line": 58,
+          "end_line": 59
+        }
+      ]
+    },
+    {
+      "id": "corrected_corpus",
+      "type": "database",
+      "label": "Corrected Versioned Corpus",
+      "sublabel": "after human quality gate",
+      "tag": "PENDING",
+      "pos": [1195, 663],
+      "size": [220, 82],
+      "sources": [
+        {
+          "path": "docs/MILESTONES.md",
+          "line": 58,
+          "end_line": 59
+        },
+        {
+          "path": "docs/MILESTONES.md",
+          "line": 75,
+          "end_line": 77
+        }
+      ]
+    },
+    {
+      "id": "baseline_training_evaluation",
+      "type": "backend",
+      "label": "Baseline → Train / Evaluate",
+      "sublabel": "train only if measurements justify it",
+      "tag": "PENDING",
+      "pos": [1490, 659],
+      "size": [230, 90],
+      "sources": [
+        {
+          "path": "docs/spec/ml-lifecycle.md",
+          "line": 17,
+          "end_line": 42
+        },
+        {
+          "path": "docs/MILESTONES.md",
+          "line": 60,
+          "end_line": 62
+        }
+      ]
+    },
+    {
+      "id": "golden_set",
+      "type": "database",
+      "label": "Human-Reviewed Golden Set",
+      "sublabel": "150–200; isolated from training",
+      "tag": "PENDING",
+      "pos": [1195, 910],
+      "size": [230, 82],
+      "sources": [
+        {
+          "path": "docs/spec/ml-lifecycle.md",
+          "line": 12,
+          "end_line": 13
+        },
+        {
+          "path": "docs/MILESTONES.md",
+          "line": 59,
+          "end_line": 59
+        }
+      ]
+    },
+    {
+      "id": "model_artifacts",
+      "type": "database",
+      "label": "Approved Model Artifacts",
+      "sublabel": "versioned; promotion gated",
+      "tag": "FUTURE",
+      "pos": [852, 485],
+      "size": [220, 82],
+      "sources": [
+        {
+          "path": "docs/spec/ml-lifecycle.md",
+          "line": 44,
+          "end_line": 60
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "submit_ticket",
+      "from": "ticket_client",
+      "to": "classification_api",
+      "label": "ticket text",
+      "variant": "emphasis"
+    },
+    {
+      "id": "route_request",
+      "from": "classification_api",
+      "to": "routing_orchestrator",
+      "label": "validate + classify"
+    },
+    {
+      "id": "primary_inference",
+      "from": "routing_orchestrator",
+      "to": "approved_model_runtime",
+      "label": "ticket + fixed policy",
+      "variant": "emphasis"
+    },
+    {
+      "id": "candidate_output",
+      "from": "approved_model_runtime",
+      "to": "output_validator",
+      "label": "candidate JSON"
+    },
+    {
+      "id": "validated_result",
+      "from": "output_validator",
+      "to": "ticketing_workflow",
+      "label": "validated result + human signal"
+    },
+    {
+      "id": "optional_fallback",
+      "from": "routing_orchestrator",
+      "to": "frontier_fallback",
+      "label": "optional; bounded by policy",
+      "variant": "dashed"
+    },
+    {
+      "id": "fallback_validation",
+      "from": "frontier_fallback",
+      "to": "output_validator",
+      "label": "same schema validation",
+      "variant": "dashed"
+    },
+    {
+      "id": "generate_examples",
+      "from": "synthetic_generator",
+      "to": "data_preparation",
+      "label": "fabricated tickets"
+    },
+    {
+      "id": "prepare_candidate_data",
+      "from": "data_preparation",
+      "to": "model_audits",
+      "label": "prepared candidate corpus"
+    },
+    {
+      "id": "audit_opinions",
+      "from": "model_audits",
+      "to": "human_adjudication",
+      "label": "disagreements for review"
+    },
+    {
+      "id": "human_quality_gate",
+      "from": "human_adjudication",
+      "to": "corrected_corpus",
+      "label": "adjudicated labels"
+    },
+    {
+      "id": "training_input",
+      "from": "corrected_corpus",
+      "to": "baseline_training_evaluation",
+      "label": "new version only"
+    },
+    {
+      "id": "locked_evaluation",
+      "from": "golden_set",
+      "to": "baseline_training_evaluation",
+      "label": "held-out evaluation only",
+      "variant": "dashed"
+    },
+    {
+      "id": "promoted_artifact",
+      "from": "baseline_training_evaluation",
+      "to": "model_artifacts",
+      "label": "only after promotion gates"
+    },
+    {
+      "id": "load_approved_artifact",
+      "from": "model_artifacts",
+      "to": "approved_model_runtime",
+      "label": "selected, approved model",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Current quality gate",
+      "items": [
+        "Latest committed audit snapshot (1 Dec 2026): Gemma judged 761/3,000; neither model is human ground truth.",
+        "Gemma repeated 0 of Claude's 9 priority flags; do not rely on it to clear priority.",
+        "Human review of about 50 model disagreements is required before corpus remediation."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Milestone status",
+      "items": [
+        "Initial data tooling is implemented; the 3,000-example corpus is not human-approved.",
+        "Corrected corpus, isolated golden set, baselines, training, and serving remain pending."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Design boundary",
+      "items": [
+        "The online API and model-serving path are proposed architecture, not deployed software.",
+        "A model fallback cannot replace actual human review; it remains optional and unselected."
+      ]
+    }
+  ]
+}

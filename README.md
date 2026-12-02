@@ -18,11 +18,15 @@ inflation, ambiguous-boundary errors, repetitive `other` examples, and entity
 issues. **Do not use the committed processed dataset for training or treat its
 splits as a quality-checked test set.**
 
-As of 1 December 2026 19:36 +05:30, Gemma 4 had judged 761/3,000 records, with no
-errors or duplicate output records reported. On the 82 sampled records both
-models had covered, Gemma repeated 0 of Claude's 9 priority flags; current
-evidence says not to rely on Gemma for priority triage. No person has reviewed
-the labels yet. The corrected dataset, human adjudication, separate
+As of 3 December 2026 00:17 +05:30, Gemma 4 had produced structured judgments
+for all 3,000 unique IDs. One row (`syn-002669`) retains a timeout marker beside
+a complete `accept` verdict because the judge script does not clear earlier
+retry errors after success. Of the 290 records covered by both models, their
+overall verdicts matched on 224; Claude flagged 57 and Gemma 35. Claude proposed
+36 priority changes, while Gemma flagged priority on 3, with no overlap. These
+are model opinions, not human ground truth, and Gemma should not be trusted as
+the priority arbiter. A blind 50-ticket human review sheet is ready locally;
+no person has reviewed the labels yet. The corrected dataset, separate
 150–200-record golden set, model baselines, fine-tuning decision, and serving
 application are not complete. See [the milestone tracker](docs/MILESTONES.md).
 
@@ -46,8 +50,9 @@ python -m venv .venv
 
 The optional synthetic-data generator uses a local Ollama server. The revised
 prompt/configuration is draft and must not be used to overwrite the active corpus.
-The active judge run reads the existing raw file. After it completes and is
-calibrated, generate a new versioned file, for example:
+The full-file judge has completed, but the blind human review and correction
+gate remain. Only after human review should a corrected dataset be generated to
+a new versioned file, for example:
 
 ```powershell
 .\.venv\Scripts\python.exe src\gen_data.py --output data\raw\synthetic-v5.jsonl

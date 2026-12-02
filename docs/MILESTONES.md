@@ -17,7 +17,7 @@ The project is testing whether a smaller open model can do this job accurately a
 
 ## Where we are now
 
-**The specifications and initial data-preparation work are done, but the first dataset has not passed human review and is not ready for training.** The 290-record Claude verdict file is a model's opinion, not human ground truth. A full-file Gemma 4 run is still in progress, and no human review or golden-set creation has happened. No model has been fine-tuned, benchmarked, or put into a running application.
+**The specifications and initial data-preparation work are done, but the first dataset has not passed human review and is not ready for training.** The 290-record Claude verdict file and the completed full-file Gemma 4 run are model opinions, not human ground truth. A blind 50-ticket adjudication sheet is ready locally, but no person has reviewed the labels and no golden set has been created. No model has been fine-tuned, benchmarked, or put into a running application.
 
 Completed so far:
 
@@ -30,7 +30,7 @@ Completed so far:
   - 301 test examples
 - Checked output schema validity and confirmed the processed tickets contain no email-shaped text.
 - The revised data pipeline has 18 passing tests.
-- Two model-based reviews are in progress: Claude supplied verdicts on 290 sampled records, and Gemma 4 is judging the full file.
+- Model-based reviews are complete: Claude supplied verdicts on 290 sampled records, and Gemma 4 produced judgments for all 3,000 IDs.
 
 Important: these are **machine-generated examples**, not human-approved labels. Passing software checks does not prove that the intent, priority, or escalation label is correct.
 
@@ -44,9 +44,9 @@ The Claude-model sample flags substantial issues in the initial corpus, but it i
 | Ambiguous | 50 | 39 | 11 | 0 |
 | `other` | 50 | 49 | 0 | 1 |
 
-As of 1 December 2026 19:36 +05:30, Gemma had judged 761/3,000 records, with no errors or duplicate output records reported and about two hours remaining. Of the 82 sampled records covered by both models, Claude flagged 18, Gemma flagged 13, and both flagged 7. Gemma repeated 0 of Claude's 9 priority flags and said priority was fine on 98% of records assessed. This is early model-to-model agreement, not accuracy against human labels; do not rely on Gemma to identify priority errors. Its intent/entity judgments may still help triage. Candidate intent disagreements include 000485, 000572, and 000718; candidate priority disagreements include 000254 and 000300. A person should review about 50 records where the models disagree before data remediation.
+As of 3 December 2026 00:17 +05:30, Gemma had produced structured judgments for all 3,000 unique IDs, with no duplicate or malformed JSONL rows. One record (`syn-002669`) contains a timeout marker as well as a complete `accept` verdict; the judge script retries but leaves the earlier error marker when a later attempt succeeds. On all 290 records covered by both models, their overall verdicts matched on 224. Claude flagged 57, Gemma flagged 35, and both flagged 13 (44 Claude-only and 22 Gemma-only). Claude proposed a priority change on 36 records; Gemma flagged priority on 3, with no overlap. This is model-to-model comparison, not accuracy against human labels; do not rely on Gemma to identify priority errors. A blind 50-ticket sheet is ready locally: it includes all 39 priority-signal disagreements plus 11 additional overall verdict disagreements, without exposing existing labels or model opinions to the reviewer.
 
-The reported concerns include over-high priorities, ambiguous-boundary errors, repetitive dock/check-in examples in `other`, and missed or ungrounded entities. Address-change and human-escalation rules have been clarified. The revised generator is draft; it adds a 5% standard-review slice, caps dock-themed `other` examples at 15%, and uses a 70% low / 25% med / 5% high priority mix within `other` based on explicit impact evidence. These proportions are synthetic training choices, not production-frequency estimates. It must write to a new versioned file only after the active judge completes and a person reviews disagreement cases. Do not train on or interpret the current processed splits as a quality-checked test set.
+The reported concerns include over-high priorities, ambiguous-boundary errors, repetitive dock/check-in examples in `other`, and missed or ungrounded entities. Address-change and human-escalation rules have been clarified. The revised generator is draft; it adds a 5% standard-review slice, caps dock-themed `other` examples at 15%, and uses a 70% low / 25% med / 5% high priority mix within `other` based on explicit impact evidence. These proportions are synthetic training choices, not production-frequency estimates. Write any corrected data to a new versioned file after a person reviews disagreement cases. Do not train on or interpret the current processed splits as a quality-checked test set.
 
 ## Milestone tracker
 
@@ -56,7 +56,7 @@ The reported concerns include over-high priorities, ambiguous-boundary errors, r
 | M1 | Agree on labels and success measures | **Complete** | The 20 output intent values, JSON schema, Phase 2 labeling rules, and initial evaluation targets are recorded. |
 | M2 | Build the local data tools | **Complete** | Local generation, privacy scrubbing, duplicate removal, split creation, and schema checks are implemented. The 18-test suite passes; this verifies software behavior, not dataset label quality. |
 | M3 | Generate and prepare training examples | **Blocked — no human quality gate yet** | The initial 3,000 examples were prepared, but two model-based audits raise unresolved quality concerns. Human review, corrected labels, and a new prepared version remain. |
-| M4 | Review the examples and create a separate answer key | **In progress — model audits running; human review pending** | Claude supplied opinions on 290 examples; Gemma has judged 761/3,000 so far. Let the run finish, compare model disagreements, have a person adjudicate about 50 disputed records, then create 150–200 separate human-reviewed evaluation examples. Keep the golden set out of training and prompt tuning. |
+| M4 | Review the examples and create a separate answer key | **In progress — model audits complete; human review pending** | Claude supplied opinions on 290 examples and Gemma judged all 3,000 IDs. A blind 50-ticket review sheet is ready locally; a person must adjudicate it before correction, then create 150–200 separate human-reviewed evaluation examples. Keep the golden set out of training and prompt tuning. |
 | M5 | Measure existing models before training | **Pending** | Run the selected base model with no examples and with five examples, plus an agreed prompted frontier-model baseline, on the same golden set. Record real scores, speed, and cost. |
 | M6 | Decide whether fine-tuning is worthwhile | **Pending** | Use the baseline results to decide whether to train. If training is justified, run QLoRA experiments and record reproducible settings and artifacts. |
 | M7 | Compare models and check failure cases | **Pending** | Measure the candidate on the frozen golden set; review errors, safety, privacy, and escalation behavior. Compare against the agreed targets and baselines. |
@@ -71,12 +71,11 @@ The reported concerns include over-high priorities, ambiguous-boundary errors, r
 
 ## What needs to happen next?
 
-1. **Finish the Gemma run.** Verify errors, duplicates, and missing IDs; compare the two model opinions on the 290-record sample. Do not treat either model as ground truth, especially for priority.
-2. **Get human adjudication.** Have a person review about 50 cases where the model opinions differ, including disputed priority labels.
-3. **Correct and regenerate.** Follow the approved boundaries and priorities, write a new versioned corpus, and repeat data-quality and privacy checks. Do not overwrite the current source or processed evidence.
-4. **Create the golden set.** Prepare 150–200 separate examples with human-reviewed answers. These examples are the project's exam: do not train on them or use them to tune prompts.
-5. **Run baseline comparisons.** Measure the existing models on that same exam before spending time training.
-6. **Make the training decision and build the application.** Fine-tune only if measurements justify it; evaluate against the frozen exam and report actual quality, latency, and cost.
+1. **Get human adjudication.** Have a person fill the blind 50-ticket sheet using the approved labeling guide, especially checking disputed priority labels. Neither model is ground truth.
+2. **Correct and regenerate.** Follow the approved boundaries and priorities, write a new versioned corpus, and repeat data-quality and privacy checks. Do not overwrite the current source or processed evidence.
+3. **Create the golden set.** Prepare 150–200 separate examples with human-reviewed answers. These examples are the project's exam: do not train on them or use them to tune prompts.
+4. **Run baseline comparisons.** Measure the existing models on that same exam before spending time training.
+5. **Make the training decision and build the application.** Fine-tune only if measurements justify it; evaluate against the frozen exam and report actual quality, latency, and cost.
 
 ## A few terms
 

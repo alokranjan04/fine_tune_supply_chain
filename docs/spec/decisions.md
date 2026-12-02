@@ -31,7 +31,7 @@ This log separates what the brief specifies from assumptions that must not silen
 
 ## Blocking questions before implementation
 
-1. **Dataset quality:** Claude's 290-record verdict file is a model opinion, not ground truth. Gemma had judged 761/3,000 records as of 1 December 2026 19:36 +05:30; it agreed with 0 of Claude's 9 priority flags among 82 overlapping records. Finish the run, then have a person adjudicate about 50 records where model opinions differ before correcting or regenerating.
+1. **Dataset quality:** Claude's 290-record verdict file and Gemma's completed 3,000-record run are model opinions, not ground truth. On their 290 shared records, overall verdicts matched 224 times; Claude proposed 36 priority changes and Gemma flagged 3, with no overlap. A blind 50-ticket human review sheet is ready locally; have a person adjudicate it before correcting or regenerating.
 2. **Golden set:** Which 150–200 hand-written or hand-reviewed examples will form the isolated evaluation set?
 3. **Human workflow:** Who receives `needs_human`, through what system, and what happens if no reviewer is available?
 4. **Fallback:** Is frontier fallback approved for ticket content? Which provider/model, data-retention terms, budget ceiling, deadline, and failure semantics?
